@@ -8,3 +8,9 @@ jobs:
     steps:
       - name: Print a message
         run: echo "Hello! My first GitHub Actions workflow is running."
+
+      - name: Print second message
+        run: echo "Learning GitHub Actions"
+
+      - name: Show current directory
+        run: pwd  
