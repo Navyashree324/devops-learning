@@ -12,6 +12,8 @@ on:
 jobs:
   hello:
     runs-on: ubuntu-latest
+    env:
+      NAME: Navyashree
     steps:
       - name: Print a message
         run: echo "Hello! My first GitHub Actions workflow is running."
@@ -21,3 +23,5 @@ jobs:
 
       - name: Show current directory
         run: pwd  
+      - name: Print environment variable
+        run: echo "Hello, $NAME"
