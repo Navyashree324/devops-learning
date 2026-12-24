@@ -14,6 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       NAME: Navyashree
+      MY_SECRET: ${{ secrets.MY_SECRET }}
     steps:
       - name: Print a message
         run: echo "Hello! My first GitHub Actions workflow is running."
@@ -25,3 +26,11 @@ jobs:
         run: pwd  
       - name: Print environment variable
         run: echo "Hello, $NAME"
+      - name: Check secret
+        run: |
+          if [ -n "$MY_SECRET" ]; then
+            echo "Secret is available"
+
+          else
+            echo "Secret is missing"
+          fi
