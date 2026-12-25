@@ -38,4 +38,5 @@ jobs:
           fi
       - name: List repository.files
         run: ls -a
-          
+      - name: Run Python file
+        run: python test.py          
