@@ -26,9 +26,7 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
       - name: Print a message
-        run: |
-          echo "Testing failure handling"
-          exit 1
+        run: echo "Hello! My first GitHub Actions workflow is running."
 
       - name: Print second message
         run: echo "Learning GitHub Actions"
