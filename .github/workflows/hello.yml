@@ -46,7 +46,14 @@ jobs:
       - name: List repository files
         run: ls -a
       - name: Run Python file
-        run: python test.py          
+        run: python test.py
+      - name: Create artifact file
+        run: echo "Learning GitHub Action Artifacts" > report.txt   
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: my-report
+          path: report.txt       
   second_job:
     runs-on: ubuntu-latest
     needs: hello
@@ -54,6 +61,12 @@ jobs:
     steps:
       - name: Print second job message
         run: echo "Second job started after hello job" 
+      - name: Download artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: my-report
+      - name: Display artifact content
+        run: cat report.txt
   failure_job:
     runs-on: ubuntu-latest
     needs: hello
