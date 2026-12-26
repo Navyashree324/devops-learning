@@ -72,7 +72,7 @@ jobs:
       - name: Download artifact
         uses: actions/download-artifact@v4
         with:
-          name: my-report-3.12
+          name: my-report-ubuntu-latest-3.12
       - name: Display artifact content
         run: cat report.txt
   failure_job:
