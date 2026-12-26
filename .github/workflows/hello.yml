@@ -38,6 +38,7 @@ jobs:
       - name: Show current directory
         run: pwd  
       - name: Print environment variable
+        shell: bash
         run: echo "Hello, $NAME"
       - name: Check secret
         shell: bash
