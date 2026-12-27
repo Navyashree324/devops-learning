@@ -8,6 +8,9 @@ on:
        - '**.py'
    workflow_dispatch:
    pull_request:
+env:
+  COMPANY: Edutainer
+  COURSE: DevOps
 
 jobs:
   hello:
