@@ -12,6 +12,7 @@ on:
 jobs:
   hello:
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
     strategy:
       fail-fast: false
       max-parallel: 2
