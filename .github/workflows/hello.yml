@@ -47,6 +47,9 @@ jobs:
            echo "Branch: ${{ github.ref }}"
            echo "Event: ${{ github.event_name }}"
            echo "Workflow: ${{ github.workflow }}"
+      - name: Check branch
+        if: github.ref == 'refs/heads/main'
+        run: echo "Running on main branch"
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
