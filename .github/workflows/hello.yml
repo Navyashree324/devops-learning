@@ -35,9 +35,12 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
       - name: Display workflow variables
+        env:
+          TOPIC: GitHub Actions
         run: |
           echo "Company: $COMPANY"
           echo "Course: $COURSE"
+          echo "Topic: $TOPIC"
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
