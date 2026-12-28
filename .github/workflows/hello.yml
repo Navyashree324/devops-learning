@@ -41,6 +41,12 @@ jobs:
           echo "Company: $COMPANY"
           echo "Course: $COURSE"
           echo "Topic: $TOPIC"
+      - name: Display GitHub context
+        run: |
+           echo "Repository: ${{ github.repository }}"
+           echo "Branch: ${{ github.ref }}"
+           echo "Event: ${{ github.event_name }}"
+           echo "Workflow: ${{ github.workflow }}"
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
