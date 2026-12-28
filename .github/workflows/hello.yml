@@ -50,6 +50,9 @@ jobs:
       - name: Check branch
         if: github.ref == 'refs/heads/main'
         run: echo "Running on main branch"
+      - name: Always run step
+        if: always()
+        run: echo "This step always runs"
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
