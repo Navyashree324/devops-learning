@@ -53,6 +53,9 @@ jobs:
       - name: Always run step
         if: always()
         run: echo "This step always runs"
+      - name: Failure message
+        if: failure()
+        run: echo "A previous step has failed"
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
