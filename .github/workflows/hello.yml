@@ -1,13 +1,15 @@
+
 name: Hello GitHub Actions
 
-on: 
-   push:
-     branches:
-       - main
-     paths:
-       - '**.py'
-   workflow_dispatch:
-   pull_request:
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '**.py'
+  workflow_dispatch:
+  pull_request:
+
 env:
   COMPANY: Edutainer
   COURSE: DevOps
@@ -18,29 +20,27 @@ jobs:
       fail-fast: false
       max-parallel: 3
       matrix:
-        os: [ubuntu-latest,windows-latest]
-        python-version: ['3.10','3.11','3.12']
-        exclude:
-          - os: macos-latest
-            python-version: '3.10'
+        os: [ubuntu-latest, windows-latest]
+        python-version: ['3.10', '3.11', '3.12']
         include:
           - os: ubuntu-latest
             python-version: '3.13'
+
     runs-on: ${{ matrix.os }}
     timeout-minutes: 5
-  
-    steps:
-      - name: Check repository
-        uses: actions/checkout@v4
+
     env:
       NAME: Navyashree
       MY_SECRET: ${{ secrets.MY_SECRET }}
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-      - name: Run t test
+
+      - name: Run a test
         timeout-minutes: 2
         run: echo "Testing step timeout"
+
       - name: Display workflow variables
         env:
           TOPIC: GitHub Actions
@@ -48,43 +48,55 @@ jobs:
           echo "Company: $COMPANY"
           echo "Course: $COURSE"
           echo "Topic: $TOPIC"
+
       - name: Display GitHub context
         run: |
-           echo "Repository: ${{ github.repository }}"
-           echo "Branch: ${{ github.ref }}"
-           echo "Event: ${{ github.event_name }}"
-           echo "Workflow: ${{ github.workflow }}"
+          echo "Repository: ${{ github.repository }}"
+          echo "Branch: ${{ github.ref }}"
+          echo "Event: ${{ github.event_name }}"
+          echo "Workflow: ${{ github.workflow }}"
+
       - name: Check branch
         if: github.ref == 'refs/heads/main'
         run: echo "Running on main branch"
+
       - name: Always run step
         if: always()
         run: echo "This step always runs"
+
       - name: Failure message
         if: failure()
         run: echo "A previous step has failed"
+
       - name: Cancellation message
         if: cancelled()
-        run: echo "The  job was cancelled"
+        run: echo "The job was cancelled"
+
       - name: Check event and branch
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: echo "This is a push to the main branch"
+
       - name: Check event type
         if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
         run: echo "Triggered by push or manual run"
+
       - name: Skip on main branch
         if: ${{ ! (github.ref == 'refs/heads/main') }}
         run: echo "This is not the main branch"
+
       - name: Test continue on error
         continue-on-error: true
         run: exit 1
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
           cache: 'pip'
+
       - name: Install dependencies
         run: pip install -r requirements.txt
+
       - name: Print a message
         run: echo "Hello! My first GitHub Actions workflow is running."
 
@@ -92,49 +104,60 @@ jobs:
         run: echo "Learning GitHub Actions"
 
       - name: Show current directory
-        run: pwd  
+        run: pwd
+
       - name: Print environment variable
         shell: bash
         run: echo "Hello, $NAME"
+
       - name: Check secret
         shell: bash
         run: |
           if [ -n "$MY_SECRET" ]; then
             echo "Secret is available"
-
           else
             echo "Secret is missing"
           fi
+
       - name: List repository files
         shell: bash
         run: ls -a
+
       - name: Run Python file
         run: python test.py
+
       - name: Create artifact file
-        run: echo "Learning GitHub Action Artifacts" > report.txt   
+        run: echo "Learning GitHub Action Artifacts" > report.txt
+
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: my-report-${{ matrix.os }}-${{ matrix.python-version }}
           path: report.txt
-          retention-days: 7       
+          retention-days: 7
+
   second_job:
     runs-on: ubuntu-latest
     needs: hello
     if: success()
+
     steps:
       - name: Print second job message
-        run: echo "Second job started after hello job" 
+        run: echo "Second job started after hello job"
+
       - name: Download artifact
         uses: actions/download-artifact@v4
         with:
           name: my-report-ubuntu-latest-3.12
+
       - name: Display artifact content
         run: cat report.txt
+
   failure_job:
     runs-on: ubuntu-latest
     needs: hello
     if: failure()
+
     steps:
       - name: Handle failure
         run: echo "The previous job failed"
