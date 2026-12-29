@@ -65,6 +65,9 @@ jobs:
       - name: Check event type
         if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
         run: echo "Triggered by push or manual run"
+      - name: Skip on main branch
+        if: ${{ ! (github.ref == 'refs/heads/main') }}
+        run: echo "This is not the main branch"
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
