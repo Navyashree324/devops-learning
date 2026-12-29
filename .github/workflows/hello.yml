@@ -14,8 +14,6 @@ env:
 
 jobs:
   hello:
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 10
     strategy:
       fail-fast: false
       max-parallel: 3
@@ -28,6 +26,12 @@ jobs:
         include:
           - os: ubuntu-latest
             python-version: '3.13'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+  
+    steps:
+      - name: Check repository
+        uses: actions/checkout@v4
     env:
       NAME: Navyashree
       MY_SECRET: ${{ secrets.MY_SECRET }}
