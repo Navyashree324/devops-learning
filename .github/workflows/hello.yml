@@ -56,6 +56,9 @@ jobs:
       - name: Failure message
         if: failure()
         run: echo "A previous step has failed"
+      - name: Cancellation message
+        if: cancelled()
+        run: echo "The  job was cancelled"
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
