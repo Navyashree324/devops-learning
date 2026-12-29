@@ -68,6 +68,9 @@ jobs:
       - name: Skip on main branch
         if: ${{ ! (github.ref == 'refs/heads/main') }}
         run: echo "This is not the main branch"
+      - name: Test continue on error
+        continue-on-error: true
+        run: exit 1
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
