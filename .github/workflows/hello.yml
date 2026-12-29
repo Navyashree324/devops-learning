@@ -59,6 +59,9 @@ jobs:
       - name: Cancellation message
         if: cancelled()
         run: echo "The  job was cancelled"
+      - name: Check event and branch
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: echo "This is a push to the main branch"
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
