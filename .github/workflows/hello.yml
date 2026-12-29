@@ -38,6 +38,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+      - name: Run t test
+        timeout-minutes: 2
+        run: echo "Testing step timeout"
       - name: Display workflow variables
         env:
           TOPIC: GitHub Actions
